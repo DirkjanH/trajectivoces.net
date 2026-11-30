@@ -475,10 +475,11 @@ $toon_navigatie = ($_SESSION['zoeknaam'] !== '') || isset($_GET['concertId'])
             </div> <?php if ($concerten): ?> <div id="navcontainer">
                     <p class="klein"><?= count($concerten) ?> resultaten. Klik een
                         item aan:</p>
-                    <ul id="navlist"> <?php foreach ($concerten as $item): ?> <?php
-                                                                                $datum = date('d-m-Y', strtotime((string) $item['datum']));
-                                                                                $href = $_SERVER['PHP_SELF'] . '?concertId=' . (int) $item['concertId'];
-                                                                                ?> <li><a
+                    <ul id="navlist"> <?php foreach ($concerten as $item): ?>
+                            <?php
+                                            $datum = date('d-m-Y', strtotime((string) $item['datum']));
+                                            $href = $_SERVER['PHP_SELF'] . '?concertId=' . (int) $item['concertId'];
+                            ?> <li><a
                                     href="<?= e($href) ?>"><?= e($item['concerttitel']) ?><br><span
                                         class="klein">(<?= e($datum) ?>)</span></a></li>
                         <?php endforeach; ?> </ul>
@@ -488,8 +489,9 @@ $toon_navigatie = ($_SESSION['zoeknaam'] !== '') || isset($_GET['concertId'])
     <main id="main" class="w3-main w3-container w3-padding">
         <div class="concert-admin">
             <h1>Concertonderhoud</h1>
-            <p><a class="w3-button w3-light-grey" href="index.php">Naar het bestelformulier</a></p>
-            <?php if ($errors): ?> <div
+            <p><a class="w3-button w3-light-grey" href="index.php"
+                    target="_blank" rel="noopener noreferrer">Naar het
+                    bestelformulier</a></p> <?php if ($errors): ?> <div
                     class="concert-message error" role="alert">
                     <?= e(implode(' ', $errors)) ?></div> <?php endif; ?>
             <?php if ($notice): ?> <div class="concert-message success"
