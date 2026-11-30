@@ -487,7 +487,9 @@ $toon_navigatie = ($_SESSION['zoeknaam'] !== '') || isset($_GET['concertId'])
     </aside>
     <main id="main" class="w3-main w3-container w3-padding">
         <div class="concert-admin">
-            <h1>Concertonderhoud</h1> <?php if ($errors): ?> <div
+            <h1>Concertonderhoud</h1>
+            <p><a class="w3-button w3-light-grey" href="index.php">Naar het bestelformulier</a></p>
+            <?php if ($errors): ?> <div
                     class="concert-message error" role="alert">
                     <?= e(implode(' ', $errors)) ?></div> <?php endif; ?>
             <?php if ($notice): ?> <div class="concert-message success"
